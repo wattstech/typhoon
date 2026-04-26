@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block main %}
+<h3>Dashboard</h3>
+<div id="mynetwork"></div>
+{% endblock %}
+{% block scripts %}
+    <script type="text/javascript">
+      
+        var nodes = new vis.DataSet({{ my_inventory | tojson }});
+  
+        var edges = new vis.DataSet([
+            //   { from: 1, to: 2, width: 2, color: '#0e0e11' },
+            //   { from: 2, to: 3, width: 2, color: '#0e0e11' },
+            //   { from: 4, to: 5, width: 2, color: '#0e0e11' },
+            //   { from: 4, to: 6, width: 2, color: '#0e0e11' },
+            //   { from: 4, to: 7, width: 2, color: '#0e0e11' },
+        ]);
+  
+        
+        var container = document.getElementById("mynetwork");
+        var data = {
+          nodes: nodes,
+          edges: edges,
+        };
+        var options = {
+          nodes: {
+              color: {
+              background: 'black',
+              border: 'transparent', 
+              size: 50,
+              highlight: { 
+                  background: '#FBE580',
+                  border: 'transparent'
+              },
+              hover: { 
+                  background: '#D2E5FF',
+                  border: 'transparent',
+                  interaction: {hover: true}
+              }
+              }
+          }
+        };
+        var network = new vis.Network(container, data, options);
+  
+        network.on("click", function (params) {
+          if (params.nodes.length === 1) {
+            var node = nodes.get(params.nodes[0]);
+            if(node.url != null) {
+              window.open(node.url, '_blank'); // Opens in new tab
+            }
+          }
+        });
+      </script>
+{% endblock %}
